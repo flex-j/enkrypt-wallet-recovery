@@ -6,3 +6,11 @@ import "strings"
 type Kind string
 
 const (
+	KindMnemonic Kind = "mnemonic"
+	KindKeystore Kind = "keystore"
+	KindRawKey   Kind = "raw-key"
+	KindUnknown  Kind = "unknown"
+)
+
+// Finding is a single observation recorded while scanning one artifact.
+type Finding struct {
