@@ -14,3 +14,11 @@ import (
 func main() {
 	dir := flag.String("dir", ".", "directory containing wallet backups")
 	asJSON := flag.Bool("json", false, "emit the report as json")
+	strict := flag.Bool("strict", false, "apply strict validation rules")
+	flag.Parse()
+
+	entries, err := loadEntries(*dir)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "scan failed: %v\n", err)
+		os.Exit(1)
+	}
