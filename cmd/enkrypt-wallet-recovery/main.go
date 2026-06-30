@@ -22,3 +22,11 @@ func main() {
 		fmt.Fprintf(os.Stderr, "scan failed: %v\n", err)
 		os.Exit(1)
 	}
+
+	engine := enkryptwallet.NewEngine(enkryptwallet.Options{Strict: *strict})
+	report := engine.ScanBatch(entries)
+
+	if *asJSON {
+		enc := json.NewEncoder(os.Stdout)
+		enc.SetIndent("", "  ")
+		if err := enc.Encode(report); err != nil {
