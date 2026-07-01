@@ -15,3 +15,12 @@ func TestScanMnemonicAndKeystore(t *testing.T) {
 	}
 	if !art.Valid {
 		t.Fatalf("expected valid mnemonic, findings: %v", art.Findings)
+	}
+	if art.WordCount != 12 || art.Entropy != 128 {
+		t.Fatalf("unexpected mnemonic metadata: words=%d entropy=%d", art.WordCount, art.Entropy)
+	}
+	if len(art.Candidates) != 1 || art.Candidates[0].Kind != KindMnemonic {
+		t.Fatalf("expected one mnemonic candidate, got %v", art.Candidates)
+	}
+
+	keystore := `{"version":3,"crypto":{"cipher":"aes-128-ctr"},"id":"sample"}`
