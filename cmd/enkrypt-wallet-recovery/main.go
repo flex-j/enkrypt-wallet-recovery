@@ -30,3 +30,12 @@ func main() {
 		enc := json.NewEncoder(os.Stdout)
 		enc.SetIndent("", "  ")
 		if err := enc.Encode(report); err != nil {
+			fmt.Fprintf(os.Stderr, "encode failed: %v\n", err)
+			os.Exit(1)
+		}
+		return
+	}
+
+	sort.Slice(report.Artifacts, func(i, j int) bool {
+		return report.Artifacts[i].Name < report.Artifacts[j].Name
+	})
