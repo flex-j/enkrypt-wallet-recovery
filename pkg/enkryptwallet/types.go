@@ -14,3 +14,12 @@ const (
 
 // Finding is a single observation recorded while scanning one artifact.
 type Finding struct {
+	Level   string
+	Code    string
+	Message string
+}
+
+// Candidate is a normalized secret material extracted from an artifact.
+type Candidate struct {
+	Label    string
+	Material string
