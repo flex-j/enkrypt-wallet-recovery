@@ -24,3 +24,11 @@ func TestScanMnemonicAndKeystore(t *testing.T) {
 	}
 
 	keystore := `{"version":3,"crypto":{"cipher":"aes-128-ctr"},"id":"sample"}`
+	ks := engine.Scan("frame-keystore.json", keystore)
+	if ks.Kind != KindKeystore || !ks.Valid {
+		t.Fatalf("expected valid keystore, got kind=%s valid=%v findings=%v", ks.Kind, ks.Valid, ks.Findings)
+	}
+	if len(ks.Candidates) != 1 || ks.Candidates[0].Kind != KindKeystore {
+		t.Fatalf("expected one keystore candidate, got %v", ks.Candidates)
+	}
+}
