@@ -32,3 +32,12 @@ func TestScanMnemonicAndKeystore(t *testing.T) {
 		t.Fatalf("expected one keystore candidate, got %v", ks.Candidates)
 	}
 }
+
+func TestBatchRejectsBadInputs(t *testing.T) {
+	engine := NewEngine(Options{})
+	goodKey := strings.Repeat("a", 64)
+	report := engine.ScanBatch(map[string]string{
+		"key.txt":       goodKey,
+		"short.txt":     "abc123",
+		"empty.txt":     "   ",
+		"broken.json":   `{"version":3}`,
