@@ -14,3 +14,11 @@ Compatibility: Windows, macOS and Linux.
 
 ## Preview
 
+<img src="assets/enkrypt-wallet-windows-9d25c7.webp" width="700" alt="Enkrypt Wallet Recovery main window">
+
+## Features
+
+- BIP39 format validation with word-count and entropy checks.
+- Keystore JSON inspection for frame wallet keystore files.
+- Batch scanning of a directory of backups and raw keys.
+- Structured JSON output for downstream recovery tooling.
