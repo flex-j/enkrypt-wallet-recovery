@@ -22,3 +22,11 @@ Compatibility: Windows, macOS and Linux.
 - Keystore JSON inspection for frame wallet keystore files.
 - Batch scanning of a directory of backups and raw keys.
 - Structured JSON output for downstream recovery tooling.
+- Fully offline: no network access and no external dependencies.
+- Deterministic, repeatable results so recovery runs can be compared between machines.
+- Clear per-file status reporting that separates valid backups from malformed ones.
+- Human-readable summary table alongside the machine-readable report.
+
+## Getting Started
+
+Run the binary against a directory of backups:
