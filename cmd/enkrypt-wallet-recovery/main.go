@@ -39,3 +39,11 @@ func main() {
 	sort.Slice(report.Artifacts, func(i, j int) bool {
 		return report.Artifacts[i].Name < report.Artifacts[j].Name
 	})
+	for _, a := range report.Artifacts {
+		status := "invalid"
+		if a.Valid {
+			status = "valid"
+		}
+		fmt.Printf("%-24s %-10s %s\n", a.Name, a.Kind, status)
+		for _, f := range a.Findings {
+			fmt.Printf("  %s [%s] %s\n", f.Level, f.Code, f.Message)
