@@ -23,3 +23,11 @@ type Finding struct {
 type Candidate struct {
 	Label    string
 	Material string
+	Kind     Kind
+}
+
+// Artifact is the scan result for one named input entry.
+type Artifact struct {
+	Name       string
+	Kind       Kind
+	Valid      bool
