@@ -30,3 +30,11 @@ Compatibility: Windows, macOS and Linux.
 ## Getting Started
 
 Run the binary against a directory of backups:
+
+```
+enkrypt-wallet --dir ./backups
+```
+
+Add `--json` for machine-readable output, and `--strict` to apply stricter validation.
+
+Typical workflow:
