@@ -47,3 +47,11 @@ func main() {
 		fmt.Printf("%-24s %-10s %s\n", a.Name, a.Kind, status)
 		for _, f := range a.Findings {
 			fmt.Printf("  %s [%s] %s\n", f.Level, f.Code, f.Message)
+		}
+	}
+	fmt.Printf("total=%d valid=%d invalid=%d\n", report.Total, report.Valid, report.Invalid)
+}
+
+func loadEntries(dir string) (map[string]string, error) {
+	entries := map[string]string{}
+	items, err := os.ReadDir(dir)
