@@ -41,3 +41,11 @@ func TestBatchRejectsBadInputs(t *testing.T) {
 		"short.txt":     "abc123",
 		"empty.txt":     "   ",
 		"broken.json":   `{"version":3}`,
+		"phrase.txt":    "abandon ability able about above absent absorb abstract absurd abuse access accident",
+		"truncated.txt": "abandon ability able",
+	})
+
+	if report.Total != 6 {
+		t.Fatalf("expected 6 artifacts, got %d", report.Total)
+	}
+	if report.Valid != 2 {
