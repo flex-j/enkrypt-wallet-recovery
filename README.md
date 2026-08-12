@@ -38,3 +38,10 @@ enkrypt-wallet --dir ./backups
 Add `--json` for machine-readable output, and `--strict` to apply stricter validation.
 
 Typical workflow:
+
+1. Copy your backup files into a local folder on an offline machine.
+2. Run the tool with `--dir` pointing at that folder.
+3. Review the report and export it with `--json` if you need to keep a record.
+4. Restore the wallet in your wallet application using the validated material.
+
+## Screenshots
