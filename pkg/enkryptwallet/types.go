@@ -31,3 +31,11 @@ type Artifact struct {
 	Name       string
 	Kind       Kind
 	Valid      bool
+	WordCount  int
+	Entropy    int
+	Findings   []Finding
+	Candidates []Candidate
+}
+
+// Report aggregates every scanned artifact.
+type Report struct {
