@@ -49,3 +49,12 @@ func TestBatchRejectsBadInputs(t *testing.T) {
 		t.Fatalf("expected 6 artifacts, got %d", report.Total)
 	}
 	if report.Valid != 2 {
+		t.Fatalf("expected 2 valid artifacts, got %d", report.Valid)
+	}
+	if report.Invalid != 4 {
+		t.Fatalf("expected 4 invalid artifacts, got %d", report.Invalid)
+	}
+
+	byName := map[string]Artifact{}
+	for _, a := range report.Artifacts {
+		byName[a.Name] = a
