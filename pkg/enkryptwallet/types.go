@@ -39,3 +39,11 @@ type Artifact struct {
 
 // Report aggregates every scanned artifact.
 type Report struct {
+	Artifacts []Artifact
+	Total     int
+	Valid     int
+	Invalid   int
+}
+
+// Options tunes how strictly the engine validates inputs.
+type Options struct {
