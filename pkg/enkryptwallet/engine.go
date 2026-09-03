@@ -14,3 +14,12 @@ func entropyBits(words int) int {
 	return words * 11 * 32 / 33
 }
 
+// Engine performs offline validation and batch scanning of wallet backups.
+type Engine struct {
+	opts Options
+}
+
+// NewEngine builds an Engine with the supplied options.
+func NewEngine(opts Options) *Engine {
+	return &Engine{opts: opts}
+}
