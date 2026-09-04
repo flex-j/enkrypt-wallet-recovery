@@ -47,3 +47,11 @@ type Report struct {
 
 // Options tunes how strictly the engine validates inputs.
 type Options struct {
+	Strict bool
+}
+
+// NormalizeMaterial lowercases and strips whitespace from a candidate.
+func NormalizeMaterial(raw string) string {
+	return strings.ToLower(strings.TrimSpace(raw))
+}
+
