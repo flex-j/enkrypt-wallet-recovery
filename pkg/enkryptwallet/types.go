@@ -55,3 +55,11 @@ func NormalizeMaterial(raw string) string {
 	return strings.ToLower(strings.TrimSpace(raw))
 }
 
+// IsHex reports whether s is a non-empty run of hex digits.
+func IsHex(s string) bool {
+	if s == "" {
+		return false
+	}
+	for _, r := range s {
+		if (r < '0' || r > '9') && (r < 'a' || r > 'f') && (r < 'A' || r > 'F') {
+			return false
