@@ -63,3 +63,12 @@ func IsHex(s string) bool {
 	for _, r := range s {
 		if (r < '0' || r > '9') && (r < 'a' || r > 'f') && (r < 'A' || r > 'F') {
 			return false
+		}
+	}
+	return true
+}
+
+// HasFinding reports whether the artifact recorded a finding with the given code.
+func (a Artifact) HasFinding(code string) bool {
+	for _, f := range a.Findings {
+		if f.Code == code {
