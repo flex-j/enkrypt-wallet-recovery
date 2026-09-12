@@ -58,3 +58,11 @@ func TestBatchRejectsBadInputs(t *testing.T) {
 	byName := map[string]Artifact{}
 	for _, a := range report.Artifacts {
 		byName[a.Name] = a
+	}
+	if !byName["key.txt"].Valid {
+		t.Fatalf("expected valid raw key, got %+v", byName["key.txt"])
+	}
+	if byName["short.txt"].Valid {
+		t.Fatalf("expected short key to be rejected, got %+v", byName["short.txt"])
+	}
+	if byName["empty.txt"].Valid || !byName["empty.txt"].HasFinding("empty") {
