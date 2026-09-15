@@ -23,3 +23,11 @@ type Engine struct {
 func NewEngine(opts Options) *Engine {
 	return &Engine{opts: opts}
 }
+
+// Scan evaluates one named input and returns its artifact record.
+func (e *Engine) Scan(name, content string) Artifact {
+	a := Artifact{Name: name, Kind: KindUnknown}
+	trimmed := strings.TrimSpace(content)
+	if trimmed == "" {
+		a.Findings = append(a.Findings, Finding{Level: "error", Code: "empty", Message: "input is empty"})
+		return a
