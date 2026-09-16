@@ -66,3 +66,12 @@ func TestBatchRejectsBadInputs(t *testing.T) {
 		t.Fatalf("expected short key to be rejected, got %+v", byName["short.txt"])
 	}
 	if byName["empty.txt"].Valid || !byName["empty.txt"].HasFinding("empty") {
+		t.Fatalf("expected empty input finding, got %+v", byName["empty.txt"])
+	}
+	if byName["broken.json"].Valid || !byName["broken.json"].HasFinding("schema") {
+		t.Fatalf("expected keystore schema finding, got %+v", byName["broken.json"])
+	}
+	if byName["truncated.txt"].Valid || !byName["truncated.txt"].HasFinding("word-count") {
+		t.Fatalf("expected mnemonic word-count finding, got %+v", byName["truncated.txt"])
+	}
+}
