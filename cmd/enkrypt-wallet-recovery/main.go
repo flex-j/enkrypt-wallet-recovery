@@ -55,3 +55,11 @@ func main() {
 func loadEntries(dir string) (map[string]string, error) {
 	entries := map[string]string{}
 	items, err := os.ReadDir(dir)
+	if err != nil {
+		return nil, err
+	}
+	for _, item := range items {
+		if item.IsDir() {
+			continue
+		}
+		path := filepath.Join(dir, item.Name())
