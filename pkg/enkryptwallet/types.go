@@ -72,3 +72,11 @@ func IsHex(s string) bool {
 func (a Artifact) HasFinding(code string) bool {
 	for _, f := range a.Findings {
 		if f.Code == code {
+			return true
+		}
+	}
+	return false
+}
+
+// ValidCount returns how many artifacts passed validation.
+func (r Report) ValidCount() int {
