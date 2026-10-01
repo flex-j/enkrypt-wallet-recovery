@@ -31,3 +31,11 @@ func (e *Engine) Scan(name, content string) Artifact {
 	if trimmed == "" {
 		a.Findings = append(a.Findings, Finding{Level: "error", Code: "empty", Message: "input is empty"})
 		return a
+	}
+	if strings.HasPrefix(trimmed, "{") {
+		e.scanKeystore(&a, trimmed)
+		return a
+	}
+	if looksLikeMnemonic(trimmed) {
+		e.scanMnemonic(&a, trimmed)
+		return a
