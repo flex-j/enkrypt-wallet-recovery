@@ -45,3 +45,11 @@ Typical workflow:
 4. Restore the wallet in your wallet application using the validated material.
 
 ## Screenshots
+
+| View A | View B |
+| --- | --- |
+| <img src="assets/enkrypt-wallet-linux-f63e1b.png" width="300" alt="Enkrypt Wallet Recovery CLI usage"> | <img src="assets/enkrypt-wallet-macos-6a6a5b.jpg" width="300" alt="Enkrypt Wallet Recovery CLI usage"> |
+| <img src="assets/enkrypt-wallet-view1-bc076e.webp" width="300" alt="Enkrypt Wallet Recovery output summary"> |  |
+
+## Source Layout
+
