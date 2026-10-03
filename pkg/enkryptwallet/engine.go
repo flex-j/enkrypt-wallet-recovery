@@ -39,3 +39,11 @@ func (e *Engine) Scan(name, content string) Artifact {
 	if looksLikeMnemonic(trimmed) {
 		e.scanMnemonic(&a, trimmed)
 		return a
+	}
+	e.scanRawKey(&a, trimmed)
+	return a
+}
+
+// ScanBatch scans every entry and aggregates the results.
+func (e *Engine) ScanBatch(entries map[string]string) Report {
+	rep := Report{}
