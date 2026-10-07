@@ -80,3 +80,11 @@ func (a Artifact) HasFinding(code string) bool {
 
 // ValidCount returns how many artifacts passed validation.
 func (r Report) ValidCount() int {
+	n := 0
+	for _, a := range r.Artifacts {
+		if a.Valid {
+			n++
+		}
+	}
+	return n
+}
