@@ -63,3 +63,11 @@ func loadEntries(dir string) (map[string]string, error) {
 			continue
 		}
 		path := filepath.Join(dir, item.Name())
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return nil, err
+		}
+		entries[item.Name()] = string(data)
+	}
+	return entries, nil
+}
