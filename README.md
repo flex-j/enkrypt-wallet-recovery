@@ -53,3 +53,11 @@ Typical workflow:
 
 ## Source Layout
 
+```
+go.mod
+cmd/enkrypt-wallet-recovery/main.go
+pkg/enkryptwallet/engine.go
+pkg/enkryptwallet/types.go
+pkg/enkryptwallet/engine_test.go
+```
+
