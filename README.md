@@ -61,3 +61,11 @@ pkg/enkryptwallet/types.go
 pkg/enkryptwallet/engine_test.go
 ```
 
+Build and test locally with the Go toolchain:
+
+```
+go build ./...
+go test ./...
+```
+
+## Limitations
