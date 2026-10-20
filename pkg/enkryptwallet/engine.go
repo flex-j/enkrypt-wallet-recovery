@@ -47,3 +47,11 @@ func (e *Engine) Scan(name, content string) Artifact {
 // ScanBatch scans every entry and aggregates the results.
 func (e *Engine) ScanBatch(entries map[string]string) Report {
 	rep := Report{}
+	for name, content := range entries {
+		rep.Artifacts = append(rep.Artifacts, e.Scan(name, content))
+	}
+	rep.Total = len(rep.Artifacts)
+	rep.Valid = rep.ValidCount()
+	rep.Invalid = rep.Total - rep.Valid
+	return rep
+}
