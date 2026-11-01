@@ -55,3 +55,12 @@ func (e *Engine) ScanBatch(entries map[string]string) Report {
 	rep.Invalid = rep.Total - rep.Valid
 	return rep
 }
+
+func looksLikeMnemonic(s string) bool {
+	fields := strings.Fields(s)
+	if len(fields) < 2 {
+		return false
+	}
+	for _, f := range fields {
+		if !isWord(f) {
+			return false
