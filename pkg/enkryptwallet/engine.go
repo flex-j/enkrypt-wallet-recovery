@@ -64,3 +64,11 @@ func looksLikeMnemonic(s string) bool {
 	for _, f := range fields {
 		if !isWord(f) {
 			return false
+		}
+	}
+	return true
+}
+
+func isWord(s string) bool {
+	if s == "" {
+		return false
