@@ -69,3 +69,11 @@ go test ./...
 ```
 
 ## Limitations
+
+- Validates format only; it does not brute-force passwords or decrypt keystores.
+- Mnemonic checks cover word count and entropy, not full checksum verification.
+- Raw key scanning expects 64 hex characters.
+- Results describe the shape of a backup, not its balance or on-chain history.
+- The tool never writes to, renames, or deletes the files it inspects.
+
+Licensed under the MIT License; see `LICENSE`.
