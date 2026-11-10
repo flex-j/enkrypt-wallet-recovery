@@ -80,3 +80,11 @@ func isWord(s string) bool {
 	}
 	return true
 }
+
+func (e *Engine) scanMnemonic(a *Artifact, content string) {
+	a.Kind = KindMnemonic
+	fields := strings.Fields(strings.ToLower(content))
+	a.WordCount = len(fields)
+	if !allowedWordCounts[a.WordCount] {
+		a.Findings = append(a.Findings, Finding{
+			Level:   "error",
