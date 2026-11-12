@@ -88,3 +88,12 @@ func (e *Engine) scanMnemonic(a *Artifact, content string) {
 	if !allowedWordCounts[a.WordCount] {
 		a.Findings = append(a.Findings, Finding{
 			Level:   "error",
+			Code:    "word-count",
+			Message: fmt.Sprintf("unexpected mnemonic length: %d", a.WordCount),
+		})
+		return
+	}
+	a.Entropy = entropyBits(a.WordCount)
+	a.Valid = true
+	a.Candidates = append(a.Candidates, Candidate{
+		Label:    "mnemonic",
