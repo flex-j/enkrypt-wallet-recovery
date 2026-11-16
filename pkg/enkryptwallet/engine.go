@@ -97,3 +97,11 @@ func (e *Engine) scanMnemonic(a *Artifact, content string) {
 	a.Valid = true
 	a.Candidates = append(a.Candidates, Candidate{
 		Label:    "mnemonic",
+		Material: strings.Join(fields, " "),
+		Kind:     KindMnemonic,
+	})
+}
+
+func (e *Engine) scanKeystore(a *Artifact, content string) {
+	a.Kind = KindKeystore
+	var doc map[string]any
