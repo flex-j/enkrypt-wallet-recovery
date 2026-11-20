@@ -105,3 +105,11 @@ func (e *Engine) scanMnemonic(a *Artifact, content string) {
 func (e *Engine) scanKeystore(a *Artifact, content string) {
 	a.Kind = KindKeystore
 	var doc map[string]any
+	if err := json.Unmarshal([]byte(content), &doc); err != nil {
+		a.Findings = append(a.Findings, Finding{Level: "error", Code: "json", Message: "keystore is not valid json"})
+		return
+	}
+	version, hasVersion := doc["version"]
+	cryptoField, hasCrypto := doc["crypto"]
+	if !hasVersion || !hasCrypto {
+		a.Findings = append(a.Findings, Finding{Level: "error", Code: "schema", Message: "keystore requires version and crypto fields"})
