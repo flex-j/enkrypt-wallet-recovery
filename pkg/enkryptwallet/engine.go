@@ -113,3 +113,11 @@ func (e *Engine) scanKeystore(a *Artifact, content string) {
 	cryptoField, hasCrypto := doc["crypto"]
 	if !hasVersion || !hasCrypto {
 		a.Findings = append(a.Findings, Finding{Level: "error", Code: "schema", Message: "keystore requires version and crypto fields"})
+		return
+	}
+	if _, ok := version.(float64); !ok {
+		a.Findings = append(a.Findings, Finding{Level: "error", Code: "schema", Message: "keystore version must be numeric"})
+		return
+	}
+	if _, ok := cryptoField.(map[string]any); !ok {
+		a.Findings = append(a.Findings, Finding{Level: "error", Code: "schema", Message: "keystore crypto must be an object"})
