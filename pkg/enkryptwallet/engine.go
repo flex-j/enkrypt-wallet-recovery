@@ -121,3 +121,11 @@ func (e *Engine) scanKeystore(a *Artifact, content string) {
 	}
 	if _, ok := cryptoField.(map[string]any); !ok {
 		a.Findings = append(a.Findings, Finding{Level: "error", Code: "schema", Message: "keystore crypto must be an object"})
+		return
+	}
+	a.Valid = true
+	a.Candidates = append(a.Candidates, Candidate{
+		Label:    "keystore",
+		Material: NormalizeMaterial(content),
+		Kind:     KindKeystore,
+	})
