@@ -129,3 +129,12 @@ func (e *Engine) scanKeystore(a *Artifact, content string) {
 		Material: NormalizeMaterial(content),
 		Kind:     KindKeystore,
 	})
+}
+
+func (e *Engine) scanRawKey(a *Artifact, content string) {
+	a.Kind = KindRawKey
+	body := strings.TrimPrefix(strings.TrimSpace(content), "0x")
+	if !IsHex(body) {
+		a.Kind = KindUnknown
+		a.Findings = append(a.Findings, Finding{Level: "error", Code: "format", Message: "input is neither a mnemonic, keystore nor hex key"})
+		return
