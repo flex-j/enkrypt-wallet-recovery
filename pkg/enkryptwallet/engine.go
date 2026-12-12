@@ -138,3 +138,11 @@ func (e *Engine) scanRawKey(a *Artifact, content string) {
 		a.Kind = KindUnknown
 		a.Findings = append(a.Findings, Finding{Level: "error", Code: "format", Message: "input is neither a mnemonic, keystore nor hex key"})
 		return
+	}
+	if len(body) != 64 {
+		a.Findings = append(a.Findings, Finding{
+			Level:   "error",
+			Code:    "key-length",
+			Message: fmt.Sprintf("expected 64 hex characters, got %d", len(body)),
+		})
+		return
