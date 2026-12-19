@@ -146,3 +146,11 @@ func (e *Engine) scanRawKey(a *Artifact, content string) {
 			Message: fmt.Sprintf("expected 64 hex characters, got %d", len(body)),
 		})
 		return
+	}
+	a.Valid = true
+	a.Candidates = append(a.Candidates, Candidate{
+		Label:    "raw-key",
+		Material: NormalizeMaterial(body),
+		Kind:     KindRawKey,
+	})
+}
